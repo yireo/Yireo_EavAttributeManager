@@ -16,6 +16,6 @@ class EntityType implements ArgumentInterface
     {
         // @phpstan-ignore-next-line
         $entityType = $this->entityTypeFactory->create()->load($entityTypeId);
-        return $entityType->getEntityTypeCode();
+        return (string)$entityType->getEntityTypeCode();
     }
 }
