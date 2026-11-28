@@ -13,6 +13,7 @@ use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\TestFramework\Fixture\AppArea;
 use PHPUnit\Framework\TestCase;
+use Yireo\EavAttributeManager\Form\ItemConvertor\UserDefinedItemConvertor;
 use Yireo\EavAttributeManager\Form\ItemValidator\EavAttributeValidator;
 use Yireo\EavAttributeManager\Form\ItemValidator\SystemAttributeValidator;
 
@@ -45,6 +46,8 @@ class LayoutTest extends TestCase
         $itemValidators = $block->getData('item_validators');
         $this->assertInstanceOf(EavAttributeValidator::class, $itemValidators['eav_attribute_validator']);
         $this->assertInstanceOf(SystemAttributeValidator::class, $itemValidators['system_attribute_validator']);
+
+        $this->assertInstanceOf(UserDefinedItemConvertor::class, $block->getData('item_convertor'));
 
         $itemDeleteValidators = $block->getData('item_delete_validators');
         $this->assertInstanceOf(SystemAttributeValidator::class, $itemDeleteValidators['system_attribute_validator']);
