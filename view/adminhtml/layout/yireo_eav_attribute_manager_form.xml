@@ -28,6 +28,7 @@
                             <item name="field_type" xsi:type="string">switch</item>
                         </item>
                     </argument>
+                    <argument name="item_convertor" xsi:type="object">Yireo\EavAttributeManager\Form\ItemConvertor\UserDefinedItemConvertor</argument>
                     <argument name="item_validators" xsi:type="array">
                         <item name="eav_attribute_validator" xsi:type="object">Yireo\EavAttributeManager\Form\ItemValidator\EavAttributeValidator</item>
                         <item name="system_attribute_validator" xsi:type="object">Yireo\EavAttributeManager\Form\ItemValidator\SystemAttributeValidator</item>
