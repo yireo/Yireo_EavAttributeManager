@@ -36,7 +36,8 @@ class SystemAttributeValidator implements ItemValidatorInterface, ItemDeleteVali
                 continue;
             }
 
-            if ((string)$item->getData($field) !== (string)($originalRow[$field] ?? '')) {
+            $value = $this->normalize($field, $item->getData($field));
+            if ($value !== $this->normalize($field, $originalRow[$field] ?? null)) {
                 $errors[] = __(
                     'Field "%1" of system attribute "%2" can not be changed',
                     $field,
@@ -60,6 +61,19 @@ class SystemAttributeValidator implements ItemValidatorInterface, ItemDeleteVali
         }
 
         return [__('System attribute "%1" can not be deleted', $originalRow['attribute_code'])];
+    }
+
+    private function normalize(string $field, mixed $value): string
+    {
+        if (is_bool($value)) {
+            return $value ? '1' : '0';
+        }
+
+        if ($field === 'is_user_defined') {
+            return (string)(int)$value;
+        }
+
+        return (string)$value;
     }
 
     private function isSystemAttribute(array $originalRow): bool
