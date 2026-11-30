@@ -42,9 +42,12 @@ final class GridCellTemplatesTest extends TestCase
 
     private function renderClassname(string $value): string
     {
-        $block = ObjectManager::getInstance()->get(LayoutInterface::class)->createBlock(Template::class);
-        $block->setTemplate('Yireo_EavAttributeManager::grid/cell/classname.phtml');
-        $block->setData('value', $value);
+        $block = ObjectManager::getInstance()->get(LayoutInterface::class)->createBlock(Template::class, '', [
+            'data' => [
+                'template' => 'Yireo_EavAttributeManager::grid/cell/classname.phtml',
+                'value' => $value,
+            ],
+        ]);
 
         return $block->toHtml();
     }

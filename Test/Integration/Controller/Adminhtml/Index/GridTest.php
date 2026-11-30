@@ -2,6 +2,7 @@
 
 namespace Yireo\EavAttributeManager\Test\Integration\Controller\Adminhtml\Index;
 
+use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\AppIsolation;
 use Magento\TestFramework\Fixture\DbIsolation;
@@ -23,12 +24,20 @@ final class GridTest extends AbstractBackendController
     {
         $this->dispatch($this->uri);
 
-        $this->assertSame(200, $this->getResponse()->getHttpResponseCode());
+        $this->assertSame(200, $this->getHttpResponse()->getHttpResponseCode());
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = (string)$this->getHttpResponse()->getBody();
         $this->assertStringContainsString('Yireo EAV Attribute Manager', $body);
         $this->assertStringContainsString('Add EAV Attribute', $body);
         $this->assertStringContainsString('data-role="grid"', $body);
         $this->assertMatchesRegularExpression('#<code>\s*[a-z_]+\s*</code>#', $body, 'Entity type code cell not rendered');
+    }
+
+    private function getHttpResponse(): HttpResponse
+    {
+        $response = $this->getResponse();
+        $this->assertInstanceOf(HttpResponse::class, $response);
+
+        return $response;
     }
 }

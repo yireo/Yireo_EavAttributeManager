@@ -2,6 +2,7 @@
 
 namespace Yireo\EavAttributeManager\Test\Integration\Controller\Adminhtml\Index;
 
+use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\AppIsolation;
 use Magento\TestFramework\Fixture\DbIsolation;
@@ -26,9 +27,9 @@ final class FormTest extends AbstractBackendController
     {
         $this->dispatch($this->uri);
 
-        $this->assertSame(200, $this->getResponse()->getHttpResponseCode());
+        $this->assertSame(200, $this->getHttpResponse()->getHttpResponseCode());
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = (string)$this->getHttpResponse()->getBody();
         $this->assertStringContainsString('Yireo EAV Attribute Manager', $body);
         $this->assertStringContainsString('data-name="attribute_code"', $body);
         $this->assertStringContainsString($this->button('saveAndCloseAction'), $body);
@@ -39,9 +40,9 @@ final class FormTest extends AbstractBackendController
     {
         $this->dispatch($this->uri.'/id/'.$this->getSkuAttribute()->getId());
 
-        $this->assertSame(200, $this->getResponse()->getHttpResponseCode());
+        $this->assertSame(200, $this->getHttpResponse()->getHttpResponseCode());
 
-        $body = (string)$this->getResponse()->getBody();
+        $body = (string)$this->getHttpResponse()->getBody();
         $this->assertStringContainsString('sku', $body);
         $this->assertStringContainsString($this->button('saveAndContinueAction'), $body);
         $this->assertStringContainsString($this->button('deleteAction'), $body);
@@ -55,5 +56,13 @@ final class FormTest extends AbstractBackendController
     private function button(string $method): string
     {
         return '@click.prevent="'.$method.'"';
+    }
+
+    private function getHttpResponse(): HttpResponse
+    {
+        $response = $this->getResponse();
+        $this->assertInstanceOf(HttpResponse::class, $response);
+
+        return $response;
     }
 }
