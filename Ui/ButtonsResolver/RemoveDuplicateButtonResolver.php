@@ -22,7 +22,7 @@ class RemoveDuplicateButtonResolver implements ButtonsResolverInterface
 
         return array_filter(
             $buttons,
-            fn ($button) => false === $button instanceof ButtonInterface || $button->getId() !== self::BUTTON_ID
+            fn (ButtonInterface $button) => $button->getId() !== self::BUTTON_ID
         );
     }
 }
