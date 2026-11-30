@@ -92,8 +92,12 @@ export async function setTheme(page: Page, theme: Theme) {
 }
 
 export async function loginAsAdmin(page: Page, user: AdminUser = ADMIN_USERS.editor) {
-    await page.context().clearCookies();
-    await page.goto('/' + adminPath() + '/');
+    await expect(async () => {
+        await page.goto('about:blank');
+        await page.context().clearCookies();
+        await page.goto('/' + adminPath() + '/');
+        await expect(page.locator('#username')).toBeVisible({timeout: 5_000});
+    }, 'Admin login form not shown').toPass({timeout: 30_000});
 
     await page.locator('#username').fill(user.username);
     await page.locator('#login').fill(user.password);
