@@ -3,6 +3,7 @@
 namespace Yireo\EavAttributeManager\Test\Integration;
 
 use Loki\AdminComponents\Acl\ActionAuthorization;
+use Loki\AdminComponents\Acl\ReadAuthorization;
 use Loki\AdminComponents\Component\Grid\GridRepository;
 use Loki\AdminComponents\Grid\Action\SortAction;
 use Loki\AdminComponents\Grid\StateManager;
@@ -12,6 +13,8 @@ use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\TestFramework\Fixture\AppArea;
+use Magento\TestFramework\Helper\Bootstrap;
+use Magento\TestFramework\ObjectManager as TestObjectManager;
 use PHPUnit\Framework\TestCase;
 use Yireo\EavAttributeManager\Form\ItemConvertor\UserDefinedItemConvertor;
 use Yireo\EavAttributeManager\Form\ItemValidator\EavAttributeValidator;
@@ -81,8 +84,17 @@ class LayoutTest extends TestCase
 
     public function testGridRejectsSqlInSortField(): void
     {
+        $objectManager = $this->getTestObjectManager();
+        $authorization = $this->createMock(AuthorizationInterface::class);
+        $authorization->method('isAllowed')->willReturnCallback(
+            fn (string $resource) => $resource === 'Yireo_EavAttributeManager::grid'
+        );
+        $objectManager->addSharedInstance(
+            $objectManager->create(ReadAuthorization::class, ['authorization' => $authorization]),
+            ReadAuthorization::class
+        );
+
         $block = $this->getBlock('yireo_eav_attribute_manager_grid', 'yireo.eav-attribute-manager.grid');
-        $objectManager = ObjectManager::getInstance();
         $component = $objectManager->get(ComponentRegistry::class)->getComponentFromBlock($block);
         $repository = $component->getRepository();
         $this->assertInstanceOf(GridRepository::class, $repository);
@@ -97,6 +109,19 @@ class LayoutTest extends TestCase
             'sort' => ['sortBy' => 'attribute_id,(SELECT SLEEP(3))', 'sortDirection' => 'ASC'],
         ]);
         $this->assertSame('', $state->getSortBy());
+    }
+
+    protected function tearDown(): void
+    {
+        $this->getTestObjectManager()->removeSharedInstance(ReadAuthorization::class);
+    }
+
+    private function getTestObjectManager(): TestObjectManager
+    {
+        $objectManager = Bootstrap::getObjectManager();
+        $this->assertInstanceOf(TestObjectManager::class, $objectManager);
+
+        return $objectManager;
     }
 
     private function getBlock(string $handle, string $blockName): AbstractBlock
