@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 10 December 2026
+### Changed
+- Requires `loki/magento2-admin-components` 1.0 or newer, which fixes disabled switches showing as "Yes" and unescaped backslashes in grid searches
+
+### Fixed
+- New attributes are always saved as user-defined, so they can no longer end up as undeletable system attributes
+- Removed the "Save & Duplicate" button from the attribute form, as duplicating always failed on the unique attribute code without showing an error
+- Locked fields of system attributes are no longer reported as changed when a switch posts an equivalent value (like `false` for a stored "0")
+- Attribute grid returns an empty entity type code for an unknown entity type
+
 ## [1.1.0] - 25 November 2026
 ### Added
 - Attribute form validates the frontend, source, backend and attribute model classes and the backend table before saving
