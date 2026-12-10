@@ -38,9 +38,9 @@
     ],
     "config": [],
     "tests": {
-        "unit": 14,
-        "integration": 8,
-        "functional": 0
+        "unit": 35,
+        "integration": 33,
+        "functional": 26
     },
     "phpcs_severity": "9",
     "phpstan_level": "4",
