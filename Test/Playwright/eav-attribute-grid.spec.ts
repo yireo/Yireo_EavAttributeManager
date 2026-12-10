@@ -65,6 +65,10 @@ test.describe('EAV attribute grid', function () {
     });
 
     test('ignores an SQL expression as sort field', async function ({page}) {
+        const getSortedColumns = () => page.locator('th._ascend, th._descend')
+            .evaluateAll(elements => elements.map(element => element.getAttribute('data-column')));
+        const sortedColumns = await getSortedColumns();
+
         await rewriteNextUpdate(page, update => ({
             ...update,
             sort: {sortBy: 'attribute_id,(SELECT SLEEP(5))', sortDirection: 'ASC'},
@@ -77,7 +81,7 @@ test.describe('EAV attribute grid', function () {
         expect(Date.now() - startedAt, 'The injected SLEEP() did not run').toBeLessThan(4000);
 
         await gotoGrid(page);
-        await expect(page.locator('th._ascend, th._descend')).toHaveCount(0);
+        expect(await getSortedColumns()).toEqual(sortedColumns);
     });
 
     test('opens an empty form via the "Add EAV Attribute" button', async function ({page}) {

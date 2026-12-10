@@ -8,11 +8,13 @@ use Loki\AdminComponents\Component\Grid\GridRepository;
 use Loki\AdminComponents\Grid\Action\SortAction;
 use Loki\AdminComponents\Grid\StateManager;
 use Loki\Components\Component\ComponentRegistry;
+use Magento\Backend\Model\Auth;
 use Magento\Framework\App\ObjectManager;
 use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\Result\PageFactory;
 use Magento\TestFramework\Fixture\AppArea;
+use Magento\TestFramework\Fixture\DbIsolation;
 use Magento\TestFramework\Helper\Bootstrap;
 use Magento\TestFramework\ObjectManager as TestObjectManager;
 use PHPUnit\Framework\TestCase;
@@ -82,9 +84,12 @@ class LayoutTest extends TestCase
         ], $checkedResources);
     }
 
+    #[DbIsolation(true)]
     public function testGridRejectsSqlInSortField(): void
     {
         $objectManager = $this->getTestObjectManager();
+        $objectManager->get(Auth::class)->login(Bootstrap::ADMIN_NAME, Bootstrap::ADMIN_PASSWORD);
+
         $authorization = $this->createMock(AuthorizationInterface::class);
         $authorization->method('isAllowed')->willReturnCallback(
             fn (string $resource) => $resource === 'Yireo_EavAttributeManager::grid'
@@ -113,6 +118,11 @@ class LayoutTest extends TestCase
 
     protected function tearDown(): void
     {
+        $auth = $this->getTestObjectManager()->get(Auth::class);
+        if ($auth->isLoggedIn()) {
+            $auth->logout();
+        }
+
         $this->getTestObjectManager()->removeSharedInstance(ReadAuthorization::class);
     }
 
