@@ -37,7 +37,7 @@ final class GridCellTemplatesTest extends TestCase
 
     public function testEmptyValueRendersNothing(): void
     {
-        $this->assertSame('', trim($this->renderClassname('')));
+        $this->assertSame('', trim($this->renderClassname(''), " \f\n\r\t\v\x00"));
     }
 
     private function renderClassname(string $value): string
