@@ -13,6 +13,7 @@ use Magento\Framework\App\ObjectManager;
 use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\Result\PageFactory;
+use Magento\TestFramework\Bootstrap as TestBootstrap;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\DbIsolation;
 use Magento\TestFramework\Helper\Bootstrap;
@@ -88,7 +89,7 @@ class LayoutTest extends TestCase
     public function testGridRejectsSqlInSortField(): void
     {
         $objectManager = $this->getTestObjectManager();
-        $objectManager->get(Auth::class)->login(Bootstrap::ADMIN_NAME, Bootstrap::ADMIN_PASSWORD);
+        $objectManager->get(Auth::class)->login(TestBootstrap::ADMIN_NAME, TestBootstrap::ADMIN_PASSWORD);
 
         $authorization = $this->createMock(AuthorizationInterface::class);
         $authorization->method('isAllowed')->willReturnCallback(
